@@ -1,0 +1,17 @@
+name: Notify Discord on Push
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord notification
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -H "Content-Type: application/json" -X POST \
+            -d "{\"content\":\"تحديث جديد على فرع main في nanotech-research بواسطة ${{ github.actor }}\"}" \
+            "$WEBHOOK_URL"
