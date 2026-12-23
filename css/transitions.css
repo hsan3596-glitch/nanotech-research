@@ -1,0 +1,17 @@
+html,body{overflow-x:clip}
+#fxWash{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background-color .9s ease}
+#fxScene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.fx-3d #studio3dCanvas,.fx-3d #nanoCanvas{display:none}
+.fx-3d #hero{background:transparent}
+.fx-3d .glass-card{background:linear-gradient(145deg,rgba(13,29,61,.55),rgba(4,8,20,.72));border-color:rgba(253,230,138,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.5)}
+.fx-title{animation:fxTitle .8s ease-out both}
+@keyframes fxTitle{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* المعرض الأفقي */
+.fx-pin #types{position:sticky;top:90px;overflow:clip}
+.fx-pin #typesGrid{display:flex;flex-wrap:nowrap;transform:translateX(var(--fx-x,0px));will-change:transform}
+.fx-pin #typesGrid>*{flex:0 0 340px;opacity:1!important}
+@media print{#fxWash,#fxScene{display:none!important}}
+header,#hero,main,footer{transition:opacity 1.1s ease}
+.fx-intro header,.fx-intro #hero,.fx-intro main,.fx-intro footer{opacity:0}
+.fx-3d #hero .glass-card{background:rgba(8,18,38,.22);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media print{header,#hero,main,footer{opacity:1!important}}

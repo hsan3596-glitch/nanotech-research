@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+<!-- يخفي الواجهة من أول لحظة حتى تنتهي الافتتاحية -->
+<style>html{background:#040814}html.fx-intro header,html.fx-intro #hero,html.fx-intro main,html.fx-intro footer{opacity:0!important;transition:none!important}</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx-intro');window.fxFail=setTimeout(function(){document.documentElement.classList.remove('fx-intro')},5000)}</script>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقنية النانو العلاجية | بحث أحياء [1]</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+          colors: {
+            abyss: '#040814',
+            navy: '#081226',
+            midnight: '#0d1d3d',
+            ice: '#7dd3fc',
+            glacial: '#bae6fd',
+            electric: '#38bdf8',
+          },
+        },
+      },
+    };
+  </script>
+  <!-- ربط ملف التنسيقات الخارجي -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+</head>
+<body class="bg-[#040814] text-slate-100 selection:bg-sky-400/30 selection:text-glacial">
+
+  <!-- Reading Progress Bar -->
+  <div id="progressBar" class="fixed top-0 right-0 h-1 z-50 bg-gradient-to-l from-glacial via-electric to-sky-600 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-sky-300/15 bg-abyss/85 backdrop-blur-xl no-print">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400/25 to-blue-900/60 border border-ice/40">
+          <svg class="h-5 w-5 text-ice transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(35 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-35 12 12)" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold text-white sm:text-base">تقنية النانو العلاجية</div>
+          <div class="text-[11px] text-ice/80">بحث أحياء [1] • 1448هـ</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold">
+        <a href="#intro" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">المقدمة</a>
+        <a href="#scale-lab" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">مقياس النانو</a>
+        <a href="#types" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">أنواع الجسيمات</a>
+        <a href="#applications" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">التطبيقات</a>
+        <a href="#comparison" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">المقارنة</a>
+        <a href="#challenges" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">التحديات</a>
+        <a href="#references" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">المراجع</a>
+        <a href="#conclusion" class="rounded-lg px-3 py-2 text-slate-300 hover:bg-sky-400/10 hover:text-ice transition">الخاتمة</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-sky-400 to-blue-600 px-3.5 py-2 text-xs font-bold text-abyss shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-95 transition">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>طباعة / تصدير</span>
+        </button>
+
+        <button id="mobileMenuBtn" aria-label="القائمة" class="lg:hidden rounded-xl border border-ice/25 bg-midnight/80 p-2 text-ice hover:bg-sky-400/15">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-sky-300/15 bg-navy/95 px-4 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+        <a href="#intro" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">المقدمة</a>
+        <a href="#scale-lab" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">مقياس النانو</a>
+        <a href="#types" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">أنواع الجسيمات</a>
+        <a href="#applications" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">التطبيقات</a>
+        <a href="#comparison" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">المقارنة</a>
+        <a href="#challenges" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">التحديات</a>
+        <a href="#references" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">المراجع</a>
+        <a href="#conclusion" class="mobile-link rounded-lg bg-midnight/80 px-3 py-2.5 text-center text-slate-200 hover:text-ice">الخاتمة</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative overflow-hidden border-b border-sky-300/10 py-14 sm:py-20">
+    <img src="assets/images/hero-nano.webp.jpg" alt="جسيمات نانوية تحت المجهر الإلكتروني" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity" onerror="this.style.display='none'" />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/80 to-abyss/60"></div>
+    <canvas id="nanoCanvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-75"></canvas>
+    <div class="pointer-events-none absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-ice/30 bg-midnight/75 px-4 py-1.5 text-xs font-bold text-glacial">
+            <span class="relative h-2.5 w-2.5 rounded-full bg-ice pulse-ring"></span>
+            <span>المملكة العربية السعودية • وزارة التعليم • الإدارة العامة للتعليم بمنطقة جازان</span>
+          </div>
+
+          <h1 class="text-4xl font-black leading-tight text-white glow-text sm:text-5xl lg:text-6xl">
+            تقنية النانو <span class="bg-gradient-to-l from-glacial via-electric to-sky-500 bg-clip-text text-transparent">العلاجية</span>
+          </h1>
+
+          <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            بحث علمي تفاعلي في مقرر <strong class="text-ice">أحياء [1]</strong> يستكشف تطبيقات الطب النانوي في توصيل الدواء الموجه، ومكافحة الأورام، وعبور الحواجز الحيوية بدقة متناهية على مقياس <span dir="ltr" class="font-mono text-glacial">1–100 nm</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a href="#scale-lab" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-l from-glacial via-electric to-sky-600 px-6 py-3.5 text-sm font-extrabold text-abyss shadow-xl shadow-sky-500/25 hover:brightness-110 transition">
+              <span>ابدأ مختبر مقياس النانو</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </a>
+            <a href="#types" class="inline-flex items-center gap-2 rounded-2xl border border-ice/30 bg-midnight/80 px-6 py-3.5 text-sm font-bold text-glacial hover:bg-sky-400/15 transition">
+              <span>استكشف أنواع الجسيمات</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 animate-float">
+            <div class="flex items-center justify-between border-b border-sky-300/15 pb-4">
+              <div>
+                <div class="text-xs font-bold text-ice">ثانوية معاذ بن جبل</div>
+                <div class="text-lg font-extrabold text-white">بطاقة بيانات البحث</div>
+              </div>
+              <span class="rounded-xl bg-sky-400/15 px-3 py-1 text-xs font-bold text-ice border border-ice/25">1448هـ</span>
+            </div>
+
+            <dl class="mt-5 grid grid-cols-1 gap-3.5 text-sm sm:grid-cols-2">
+              <div class="rounded-2xl bg-abyss/65 p-3.5 border border-sky-300/10">
+                <dt class="text-[11px] text-slate-400">إعداد الطالب</dt>
+                <dd class="mt-1 font-bold text-white">مراد حسين علي آل مفرح</dd>
+              </div>
+              <div class="rounded-2xl bg-abyss/65 p-3.5 border border-sky-300/10">
+                <dt class="text-[11px] text-slate-400">الصف والشعبة</dt>
+                <dd class="mt-1 font-bold text-glacial">أول ثانوي (1/1)</dd>
+              </div>
+              <div class="rounded-2xl bg-abyss/65 p-3.5 border border-sky-300/10">
+                <dt class="text-[11px] text-slate-400">المقرر والفصل</dt>
+                <dd class="mt-1 font-bold text-white">أحياء [1] • الفصل الأول</dd>
+              </div>
+              <div class="rounded-2xl bg-abyss/65 p-3.5 border border-sky-300/10">
+                <dt class="text-[11px] text-slate-400">إشراف المعلم</dt>
+                <dd class="mt-1 font-bold text-ice">نبيل بن يحيى الحكمي</dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 rounded-2xl border border-sky-400/25 bg-sky-500/10 px-4 py-3 text-xs text-glacial flex items-center justify-between gap-2">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl space-y-20 px-4 py-14 sm:px-6">
+
+    <!-- 1. Introduction -->
+    <section id="intro" class="reveal space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ice">01 • المقدمة والأهمية</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">لماذا تقنية النانو العلاجية؟</h2>
+        </div>
+        <div class="rounded-full border border-ice/25 bg-midnight/70 px-4 py-1.5 text-xs font-bold text-glacial">
+          النانومتر = 10⁻⁹ متر
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+        <p>
+          تقوم <strong class="text-white">تقنية النانو العلاجية</strong> على تصميم مواد وأجهزة فائقة الصغر تتراوح أبعادها بين <span class="text-ice font-bold">1 و100 نانومتر</span>، وهو مقياس يقترب من أحجام الجزيئات الحيوية داخل جسم الإنسان مثل البروتينات والأجسام المضادة والحمض النووي.
+        </p>
+        <p>
+          عانت الطرق العلاجية التقليدية — كالعلاج الكيميائي — من ضعف الانتقائية وتضرر الخلايا السليمة سريعة الانقسام، مما جعل النواقل النانوية نقلة نوعية تتيح إيصال الدواء مباشرة إلى الخلايا المصابة وتقليل الآثار الجانبية.
+        </p>
+        <div class="rounded-2xl border-r-4 border-ice bg-abyss/70 p-4 text-sm text-glacial">
+          <strong class="text-white">هدف البحث:</strong> التعريف بأسس الطب النانوي، وتوضيح دور الجسيمات النانوية في تحسين كفاءة الأدوية، واستعراض تطبيقاتها السريرية والتحديات المستقبلية المرتبطة بها.
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/15 text-ice font-black">01</div>
+          <h3 class="text-base font-extrabold text-white">الفهم الخلوي الدقيق</h3>
+          <p class="mt-2 text-sm text-slate-300">مراقبة التفاعلات الجزيئية داخل الخلايا الحية ودراسة الأغشية والمستقبلات في الزمن الحقيقي.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/15 text-ice font-black">02</div>
+          <h3 class="text-base font-extrabold text-white">الطب الشخصي الموجه</h3>
+          <p class="mt-2 text-sm text-slate-300">تخصيص النواقل الدوائية وفق التركيبة الحيوية والوراثية لكل مريض لرفع نسبة الاستجابة.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/15 text-ice font-black">03</div>
+          <h3 class="text-base font-extrabold text-white">مكافحة الأمراض المستعصية</h3>
+          <p class="mt-2 text-sm text-slate-300">تجاوز الحواجز الحيوية كالحاجز الدموي الدماغي ومواجهة البكتيريا المقاومة للمضادات الحيوية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Nanoscale Lab -->
+    <section id="scale-lab" class="reveal space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ice">02 • مختبر مقياس النانو</span>
+        <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">مقارنة تفاعلية لأحجام التراكيب الحيوية</h2>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="space-y-1">
+            <label for="scaleSlider" class="text-sm font-bold text-glacial">حرّك المؤشر أو اختر عنصراً لمقارنة الحجم (مقياس لوغاريتمي):</label>
+            <div class="text-xs text-slate-400">النطاق النانوي العلاجي المثالي يقع غالباً بين 1 و150 نانومتر</div>
+          </div>
+          <div id="scaleReadout" class="rounded-2xl border border-ice/35 bg-abyss/80 px-4 py-2.5 text-center">
+            <div class="text-xs text-slate-400">الحجم المحدد</div>
+            <div id="scaleValue" class="font-mono text-lg font-black text-ice">80 nm</div>
+          </div>
+        </div>
+
+        <input id="scaleSlider" type="range" min="0" max="7" value="3" step="1" class="nano-slider w-full" />
+        <div id="scalePills" class="flex flex-wrap gap-2"></div>
+
+        <div class="grid gap-6 lg:grid-cols-12 items-center rounded-2xl border border-sky-300/15 bg-abyss/65 p-5">
+          <div class="lg:col-span-5 flex flex-col items-center justify-center min-h-[210px] rounded-2xl bg-navy/70 border border-sky-300/10 p-6">
+            <div class="relative flex items-center justify-center">
+              <div id="scaleCircle" class="rounded-full bg-gradient-to-br from-glacial via-electric to-blue-700 shadow-[0_0_35px_rgba(56,189,248,0.55)] transition-all duration-500 flex items-center justify-center text-abyss font-black text-xs" style="width: 96px; height: 96px;">
+                NANO
+              </div>
+            </div>
+            <div id="scaleName" class="mt-4 text-lg font-black text-white">الجسيمات النانوية العلاجية</div>
+            <div id="scaleBadge" class="mt-1 rounded-full bg-sky-400/15 px-3 py-0.5 text-xs font-bold text-ice">ضمن النطاق النانوي</div>
+          </div>
+          <div class="lg:col-span-7 space-y-4">
+            <p id="scaleDesc" class="text-sm sm:text-base leading-relaxed text-slate-200"></p>
+            <div id="scaleBars" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nanoparticle Types -->
+    <section id="types" class="reveal space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ice">03 • مستكشف الجسيمات النانوية</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">منصات الطب النانوي (7 أنواع متقدمة)</h2>
+        </div>
+        <div id="typeFilters" class="flex flex-wrap gap-2 no-print"></div>
+      </div>
+      <div id="typesGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- 4. Medical Applications -->
+    <section id="applications" class="reveal space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ice">04 • مركز التطبيقات الطبية</span>
+        <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">التحول السريري في علاج الأمراض المستعصية</h2>
+      </div>
+      <div class="glass-card luxury-sheen rounded-3xl p-6 sm:p-8 space-y-6">
+        <div id="appTabs" class="flex flex-wrap gap-2 border-b border-sky-300/15 pb-4 no-print"></div>
+        <div id="appPanel" class="grid gap-6 lg:grid-cols-12 items-center"></div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison Lab -->
+    <section id="comparison" class="reveal space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ice">05 • مختبر المقارنة والمحاكاة</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">العلاج التقليدي مقابل النانوي + محاكي الجرعة والسمية</h2>
+        </div>
+        <div class="inline-flex rounded-xl border border-ice/25 bg-midnight/80 p-1 text-xs font-bold no-print">
+          <button id="btnBoth" class="rounded-lg bg-sky-400/20 px-3 py-1.5 text-ice">عرض مقارن</button>
+          <button id="btnNanoOnly" class="rounded-lg px-3 py-1.5 text-slate-300 hover:text-white">النانوي فقط</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-8">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7">
+            <svg id="comparisonChart" viewBox="0 0 640 340" class="w-full h-auto rounded-2xl bg-abyss/70 p-3 border border-sky-300/10" role="img" aria-label="رسم بياني مقارن بين العلاج التقليدي والنانوي"></svg>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-2xl border border-sky-300/15 bg-abyss/65 p-4">
+              <div class="text-xs font-bold text-ice">مفهوم الثيرانوستيكس (Theranostics)</div>
+              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                دمج التشخيص والتصوير الطبي مع تحرير الدواء في جسيم نانوي ذكي واحد، مما يتيح متابعة استجابة الورم لحظياً.
+              </p>
+            </div>
+            <div id="metricToggles" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-ice/25 bg-abyss/75 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-black text-white">محاكي الجرعة والسمية الخلوية</h3>
+              <p class="text-xs text-slate-400">اضبط نسبة الاستهداف الموجه لقياس أثرها على تركيز الدواء في الورم وسمية الأنسجة السليمة</p>
+            </div>
+            <span id="simBadge" class="rounded-full bg-sky-400/15 px-3 py-1 text-xs font-bold text-ice border border-ice/30">استهداف موجه عالٍ</span>
+          </div>
+          <input id="targetSlider" type="range" min="15" max="98" value="88" class="nano-slider w-full" />
+          <div class="grid gap-4 sm:grid-cols-3 text-center">
+            <div class="rounded-2xl bg-navy/85 p-4 border border-sky-300/15">
+              <div class="text-xs text-slate-400">دقة الاستهداف</div>
+              <div id="simTargetVal" class="mt-1 font-mono text-2xl font-black text-ice">88%</div>
+            </div>
+            <div class="rounded-2xl bg-navy/85 p-4 border border-sky-300/15">
+              <div class="text-xs text-slate-400">تركيز الدواء داخل الورم</div>
+              <div id="simTumorVal" class="mt-1 font-mono text-2xl font-black text-glacial">91%</div>
+            </div>
+            <div class="rounded-2xl bg-navy/85 p-4 border border-sky-300/15">
+              <div class="text-xs text-slate-400">سمية الخلايا السليمة</div>
+              <div id="simToxVal" class="mt-1 font-mono text-2xl font-black text-emerald-300">14%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Challenges & Quiz -->
+    <section id="challenges" class="reveal space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ice">06 • التحديات، الرؤية المستقبلية والاختبار</span>
+        <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">موازنة الابتكار بالسلامة والرقابة</h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div id="challengesAccordion" class="lg:col-span-7 space-y-3"></div>
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="micro-frame h-44 overflow-hidden">
+              <img src="assets/images/nanobots.webp.jpg" alt="الروبوتات النانوية في مجرى الدم" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+            </div>
+            <span class="inline-block rounded-full bg-sky-400/15 px-3 py-1 text-xs font-bold text-ice border border-ice/25">رؤية مستقبلية</span>
+            <h3 class="text-xl font-black text-white">الروبوتات النانوية (Nanobots)</h3>
+            <p class="text-sm leading-relaxed text-slate-300">
+              يتوقع العلماء تطوّر أنظمة جزيئية دقيقة قادرة على التحرك داخل مجرى الدم لإزالة الترسبات الشريانية، أو إصلاح الأنسجة التالفة، أو رصد الخلايا السرطانية في مراحلها المبكرة.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-abyss/75 p-4 border border-sky-300/15 text-xs text-glacial space-y-1.5">
+            <div class="font-bold text-white">أبرز محاور التطوير:</div>
+            <div>• أغلفة متوافقة حيوياً (مثل PEG) لتفادي الرصد المناعي.</div>
+            <div>• تحلل حيوي آمن يمنع التراكم في الكبد والطحال.</div>
+            <div>• خفض تكاليف التصنيع عبر الأتمتة الدقيقة.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-ice">اختبار سريع لمقرر أحياء [1]</span>
+            <h3 class="text-xl font-black text-white">اختبر فهمك لتقنية النانو العلاجية</h3>
+          </div>
+          <div id="quizScore" class="rounded-xl bg-sky-400/15 px-4 py-2 text-xs font-extrabold text-ice border border-ice/30">النتيجة: 0 / 3</div>
+        </div>
+        <div id="quizContainer" class="grid gap-4 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 7. References -->
+    <section id="references" class="reveal space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ice">07 • المراجع والمصادر العربية</span>
+        <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">روابط ومصادر علمية قابلة للنقر</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <a href="https://ar.wikipedia.org/wiki/%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D9%86%D9%88" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">موسوعة عربية</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">ويكيبيديا العربية — تقنية النانو</h3>
+            <p class="mt-1 text-xs text-slate-400">نظرة عامة على المقياس النانوي والخصائص الفيزيائية والتطبيقات.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+        <a href="https://ar.wikipedia.org/wiki/%D8%B7%D8%A8_%D8%A7%D9%84%D9%86%D8%A7%D9%86%D9%88" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">موسوعة عربية</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">ويكيبيديا العربية — طب النانو</h3>
+            <p class="mt-1 text-xs text-slate-400">استخدامات المواد النانوية في التشخيص والعلاج وتوصيل الدواء.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+        <a href="https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D9%8A%D9%85_%D9%86%D8%A7%D9%86%D9%88%D9%8A" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">موسوعة عربية</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">ويكيبيديا العربية — جسيم نانوي</h3>
+            <p class="mt-1 text-xs text-slate-400">تصنيف الجسيمات النانوية وخصائص السطح والتفاعل الحيوي.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+        <a href="https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D9%8A%D9%85%D8%A7%D8%AA_%D8%B4%D8%AD%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">موسوعة عربية</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">ويكيبيديا العربية — الجسيمات الشحمية (الليبوسومات)</h3>
+            <p class="mt-1 text-xs text-slate-400">تركيب الطبقات الدهنية المزدوجة ودورها في حماية الأدوية.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+        <a href="https://mawdoo3.com/%D9%85%D9%81%D9%87%D9%88%D9%85_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%86%D8%A7%D9%86%D9%88" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">منصة عربية</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">موسوعة موضوع — مفهوم تقنية النانو</h3>
+            <p class="mt-1 text-xs text-slate-400">شرح مبسط لمفهوم النانو وفوائده وأبرز مجالاته.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+        <a href="https://www.aljazeera.net/tech/" target="_blank" rel="noopener noreferrer" class="glass-card group rounded-2xl p-5 flex items-start justify-between gap-4 transition">
+          <div>
+            <div class="text-xs font-bold text-ice">إعلام علمي عربي</div>
+            <h3 class="mt-1 text-base font-extrabold text-white group-hover:text-glacial">الجزيرة نت — العلوم والتقنية</h3>
+            <p class="mt-1 text-xs text-slate-400">تقارير ومقالات عربية حول الابتكارات الطبية والتقنية.</p>
+          </div>
+          <span class="text-ice text-lg">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. Conclusion -->
+    <section id="conclusion" class="reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-9 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ice">08 • الخاتمة والتوصيات</span>
+            <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">خلاصة البحث العلمي</h2>
+          </div>
+          <button onclick="window.print()" class="no-print inline-flex items-center gap-2 rounded-2xl bg-gradient-to-l from-glacial to-electric px-5 py-3 text-sm font-extrabold text-abyss hover:brightness-110 transition">
+            <span>تصدير نسخة للتسليم (PDF / طباعة)</span>
+          </button>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-300">
+          في ختام هذا البحث حول <strong class="text-white">«تقنية النانو العلاجية»</strong>، يتضح أن الطب النانوي يمثل إحدى أعظم النقلات النوعية في تاريخ علم الأحياء والطب، بفضل قدرته على استهداف الخلايا المريضة وتقليل السمية الجانبية. ومع ذلك، يظل التوازن بين الابتكار والاختبارات السريرية الصارمة شرطاً أساسياً لضمان أمان المرضى.
+        </p>
+        <div class="grid gap-4 md:grid-cols-3 text-sm">
+          <div class="rounded-2xl bg-abyss/70 p-4 border border-sky-300/15">
+            <div class="font-bold text-ice">دعم البحث الوطني</div>
+            <p class="mt-1 text-slate-300">تشجيع المبادرات العلمية المنسجمة مع مستهدفات رؤية المملكة 2030 في القطاع الصحي.</p>
+          </div>
+          <div class="rounded-2xl bg-abyss/70 p-4 border border-sky-300/15">
+            <div class="font-bold text-ice">نشر الوعي العلمي</div>
+            <p class="mt-1 text-slate-300">تعزيز مفاهيم النانو والطب الجزيئي في الأنشطة الطلابية لمقرر أحياء [1].</p>
+          </div>
+          <div class="rounded-2xl bg-abyss/70 p-4 border border-sky-300/15">
+            <div class="font-bold text-ice">الرقابة والسلامة</div>
+            <p class="mt-1 text-slate-300">الالتزام بالمعايير الأخلاقية وتقييم السمية طويلة المدى قبل التعميم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-sky-300/15 bg-navy/70 py-8 text-center text-xs text-slate-400">
+    <div class="mx-auto max-w-7xl px-4 space-y-2">
+      <div class="font-bold text-glacial">ثانوية معاذ بن جبل — الإدارة العامة للتعليم بمنطقة جازان</div>
+      <div>
+  © 1448هـ جميع الحقوق محفوظة • تصميم وتطوير:
+  <a href="anonymous.html" class="font-bold text-glacial underline decoration-ice/40 underline-offset-4 hover:text-white transition">
+    Anonymous
+  </a>
+</div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-abyss/80 backdrop-blur-md p-4">
+    <div class="glass-card relative w-full max-w-xl rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategory" class="text-xs font-bold text-ice"></span>
+          <h3 id="modalTitle" class="text-2xl font-black text-white"></h3>
+        </div>
+        <button id="closeModal" class="rounded-xl border border-ice/25 bg-midnight p-2 text-glacial hover:bg-sky-400/20">✕</button>
+      </div>
+      <div id="modalSvg" class="flex justify-center rounded-2xl bg-abyss/75 p-4 border border-sky-300/10"></div>
+      <p id="modalDesc" class="text-sm leading-relaxed text-slate-200"></p>
+      <div id="modalSpecs" class="grid grid-cols-2 gap-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ربط ملف الجافاسكربت الخارجي -->
+  <script src="js/script.js"></script>
+  <script src="js/transitions.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ==========================================================================
+تنسيقات موقع تقنية النانو العلاجية — بحث أحياء [1]
+يتضمن: بطاقات زجاجية، إطارات مجهرية، طبقة 3D، وظهور متدرج عند التمرير
+========================================================================== */
+
+:root {
+--bg-abyss: #040814;
+--bg-navy: #081226;
+--bg-midnight: #0d1d3d;
+--ice: #7dd3fc;
+--glacial: #bae6fd;
+--electric: #38bdf8;
+}
+
+/* تثبيت الخلفية الداكنة ومنع التمرير الأفقي غير المقصود */
+html,
+body {
+background-color: var(--bg-abyss);
+color: #f1f5f9;
+overflow-x: hidden;
+}
+
+/* طبقة Three.js ثلاثية الأبعاد في الخلفية */
+#studio3dCanvas {
+position: fixed;
+inset: 0;
+width: 100vw;
+height: 100vh;
+z-index: 0;
+pointer-events: none;
+opacity: 0.42;
+}
+
+/* ضمان بقاء المحتوى فوق طبقة الـ 3D */
+header,
+section,
+main,
+footer {
+position: relative;
+z-index: 1;
+}
+
+/* البطاقات الزجاجية الفاخرة */
+.glass-card {
+background: linear-gradient(145deg, rgba(13, 29, 61, 0.78), rgba(8, 18, 38, 0.88));
+border: 1px solid rgba(125, 211, 252, 0.16);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+box-shadow: 0 18px 45px rgba(2, 6, 23, 0.55);
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+border-color 0.35s ease,
+box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+border-color: rgba(125, 211, 252, 0.36);
+box-shadow: 0 22px 55px rgba(14, 165, 233, 0.14);
+}
+
+/* بريق خفيف على البطاقات المختارة */
+.luxury-sheen {
+position: relative;
+overflow: hidden;
+}
+
+.luxury-sheen::after {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(
+115deg,
+transparent 20%,
+rgba(186, 230, 253, 0.08) 50%,
+transparent 80%
+);
+transform: translateX(-120%);
+transition: transform 0.9s ease;
+pointer-events: none;
+}
+
+.luxury-sheen:hover::after {
+transform: translateX(120%);
+}
+
+/* إطارات الصور المجهرية */
+.micro-frame {
+border-radius: 1.25rem;
+border: 1px solid rgba(125, 211, 252, 0.22);
+background: rgba(4, 8, 20, 0.75);
+box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.12);
+}
+
+/* توهج العناوين */
+.glow-text {
+text-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+}
+
+/* حركة عائمة لبطاقة بيانات البحث */
+@keyframes floatSlow {
+0%, 100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-7px);
+}
+}
+
+.animate-float {
+animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+/* نبضة المؤشر الحيوي */
+@keyframes pulseRing {
+0% {
+box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.65);
+}
+70% {
+box-shadow: 0 0 0 9px rgba(125, 211, 252, 0);
+}
+100% {
+box-shadow: 0 0 0 0 rgba(125, 211, 252, 0);
+}
+}
+
+.pulse-ring {
+animation: pulseRing 2.2s infinite;
+}
+
+/* ظهور الأقسام عند التمرير */
+.reveal {
+opacity: 0;
+transform: translateY(24px);
+transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ظهور العناصر والبطاقات حبة بحبة مع التمرير */
+.reveal-item {
+opacity: 0;
+transform: translateY(28px) scale(0.975);
+transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.visible {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+
+/* تخصيص شريط التمرير (Range Slider) */
+.nano-slider {
+-webkit-appearance: none;
+appearance: none;
+height: 10px;
+border-radius: 999px;
+background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(186, 230, 253, 0.75));
+border: 1px solid rgba(125, 211, 252, 0.3);
+outline: none;
+cursor: pointer;
+}
+
+.nano-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 24px;
+height: 24px;
+border-radius: 999px;
+background: #e0f2fe;
+border: 3px solid #0284c7;
+box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+
+.nano-slider::-webkit-slider-thumb:hover {
+transform: scale(1.12);
+}
+
+.nano-slider::-moz-range-thumb {
+width: 24px;
+height: 24px;
+border-radius: 999px;
+background: #e0f2fe;
+border: 3px solid #0284c7;
+box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+cursor: pointer;
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+.reveal,
+.reveal-item,
+.animate-float,
+.pulse-ring,
+.glass-card {
+animation: none !important;
+transition: none !important;
+opacity: 1 !important;
+transform: none !important;
+}
+}
+
+/* إعدادات الطباعة وتصدير PDF */
+@media print {
+.no-print,
+#studio3dCanvas,
+#nanoCanvas,
+#progressBar {
+display: none !important;
+}
+
+body,
+html {
+background: #ffffff !important;
+color: #0f172a !important;
+}
+
+.glass-card {
+background: #ffffff !important;
+color: #0f172a !important;
+border: 1px solid #cbd5e1 !important;
+box-shadow: none !important;
+}
+
+.reveal,
+.reveal-item {
+opacity: 1 !important;
+transform: none !important;
+}
+}
