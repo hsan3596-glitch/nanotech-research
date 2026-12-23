@@ -11,7 +11,51 @@ jobs:
       - name: Send Discord notification
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          COMMIT_TIME: ${{ github.event.head_commit.timestamp }}
+          ADDED_FILES: ${{ join(github.event.head_commit.added, ', ') }}
+          MODIFIED_FILES: ${{ join(github.event.head_commit.modified, ', ') }}
+          REMOVED_FILES: ${{ join(github.event.head_commit.removed, ', ') }}
+          ACTOR: ${{ github.actor }}
         run: |
-          curl -H "Content-Type: application/json" -X POST \
-            -d "{\"content\":\"تحديث جديد على فرع main في nanotech-research بواسطة ${{ github.actor }}\"}" \
-            "$WEBHOOK_URL"
+          # حساب الوقت والتاريخ بتوقيت السعودية
+          DATE_SA=$(TZ='Asia/Riyadh' date '+%Y-%m-%d | %I:%M:%S %p')
+
+          # حساب مدة التحديث بالثواني
+          NOW_EPOCH=$(date +%s)
+          COMMIT_EPOCH=$(date -d "$COMMIT_TIME" +%s)
+          DURATION=$((NOW_EPOCH - COMMIT_EPOCH))
+          if [ "$DURATION" -lt 0 ]; then DURATION=0; fi
+
+          # تجميع أسماء الملفات اللي تعدلت
+          FILES=""
+          if [ -n "$ADDED_FILES" ]; then FILES+="➕ جديد: $ADDED_FILES\n"; fi
+          if [ -n "$MODIFIED_FILES" ]; then FILES+="✏️ تعديل: $MODIFIED_FILES\n"; fi
+          if [ -n "$REMOVED_FILES" ]; then FILES+="🗑️ حذف: $REMOVED_FILES\n"; fi
+          if [ -z "$FILES" ]; then FILES="لا توجد تفاصيل ملفات"; fi
+
+          jq -n \
+            --arg title "تحديث جديد" \
+            --arg desc "$COMMIT_MSG" \
+            --arg url "$COMMIT_URL" \
+            --arg date "$DATE_SA" \
+            --arg files "$FILES" \
+            --arg duration "${DURATION} ثانية" \
+            --arg actor "$ACTOR" \
+            '{
+              username: "GitHub Notifier",
+              embeds: [{
+                title: $title,
+                url: $url,
+                description: $desc,
+                color: 10181046,
+                fields: [
+                  { name: "📅 الوقت والتاريخ", value: $date, inline: false },
+                  { name: "📁 الملف اللي تعدل", value: ($files | gsub("\\\\n"; "\n")), inline: false },
+                  { name: "⏱️ مدة التحديث", value: $duration, inline: true },
+                  { name: "👤 بواسطة", value: $actor, inline: true }
+                ],
+                footer: { text: "GitHub Actions • nanotech-research" }
+              }]
+            }' | curl -H "Content-Type: application/json" -X POST -d @- "$WEBHOOK_URL"
