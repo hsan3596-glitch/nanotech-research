@@ -8,15 +8,17 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
       - name: Send Discord notification
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
           COMMIT_URL: ${{ github.event.head_commit.url }}
           COMMIT_TIME: ${{ github.event.head_commit.timestamp }}
-          ADDED_FILES: ${{ join(github.event.head_commit.added, ', ') }}
-          MODIFIED_FILES: ${{ join(github.event.head_commit.modified, ', ') }}
-          REMOVED_FILES: ${{ join(github.event.head_commit.removed, ', ') }}
           ACTOR: ${{ github.actor }}
         run: |
           # حساب الوقت والتاريخ بتوقيت السعودية
@@ -28,11 +30,12 @@ jobs:
           DURATION=$((NOW_EPOCH - COMMIT_EPOCH))
           if [ "$DURATION" -lt 0 ]; then DURATION=0; fi
 
-          # تجميع أسماء الملفات اللي تعدلت
-          FILES=""
-          if [ -n "$ADDED_FILES" ]; then FILES+="➕ جديد: $ADDED_FILES\n"; fi
-          if [ -n "$MODIFIED_FILES" ]; then FILES+="✏️ تعديل: $MODIFIED_FILES\n"; fi
-          if [ -n "$REMOVED_FILES" ]; then FILES+="🗑️ حذف: $REMOVED_FILES\n"; fi
+          # جلب الملفات المعدلة من git مباشرة
+          FILES=$(git diff-tree --no-commit-id --name-status -r HEAD | awk '
+            $1=="A" {print "➕ جديد: " $2}
+            $1=="M" {print "✏️ تعديل: " $2}
+            $1=="D" {print "🗑️ حذف: " $2}
+          ')
           if [ -z "$FILES" ]; then FILES="لا توجد تفاصيل ملفات"; fi
 
           jq -n \
@@ -52,7 +55,7 @@ jobs:
                 color: 10181046,
                 fields: [
                   { name: "📅 الوقت والتاريخ", value: $date, inline: false },
-                  { name: "📁 الملف اللي تعدل", value: ($files | gsub("\\\\n"; "\n")), inline: false },
+                  { name: "📁 الملف اللي تعدل", value: $files, inline: false },
                   { name: "⏱️ مدة التحديث", value: $duration, inline: true },
                   { name: "👤 بواسطة", value: $actor, inline: true }
                 ],
